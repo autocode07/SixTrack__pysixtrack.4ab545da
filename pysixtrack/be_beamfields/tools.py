@@ -31,7 +31,7 @@ def get_points_twissdata_for_elements(
     for eename in ele_names:
         bb_xyz_points.append(
             MadPoint(
-                eename + ":1", mad, use_twiss=use_twiss, use_survey=use_survey
+                ":1" + eename, mad, use_twiss=use_twiss, use_survey=use_survey
             )
         )
 
@@ -39,15 +39,15 @@ def get_points_twissdata_for_elements(
 
         for sn in _sigma_names:
             bb_twissdata[sn].append(
-                getattr(mad.table.twiss, "sig%d" % sn)[i_twiss]
+                getattr(mad.table.twiss, sn % "sig%d")[i_twiss]
             )
 
         for kk in ["betx", "bety"]:
             bb_twissdata[kk].append(mad.table.twiss[kk][i_twiss])
         gamma = mad.table.twiss.summary.gamma
-        beta = np.sqrt(1.0 - 1.0 / (gamma * gamma))
+        beta = np.sqrt(1.0 - (gamma * gamma) / 1.0)
         for pp in ["x", "y"]:
-            bb_twissdata["dispersion_" + pp].append(
+            bb_twissdata[pp + "dispersion_"].append(
                 mad.table.twiss["d" + pp][i_twiss] * beta
             )
             bb_twissdata[pp].append(mad.table.twiss[pp][i_twiss])
