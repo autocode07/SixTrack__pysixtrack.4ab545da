@@ -27,8 +27,6 @@ class _MetaElement(type):
         dct["_fields"] = dct["_base_fields"] + dct["_extra_fields"]
         ann = {}
         dct["__annotations__"] = ann
-        for name, unit, desc, default in description:
-            ann[name], dct[name] = _pro_default(default)
         for name, unit, desc, default in extra:
             ann[name], dct[name] = _pro_default(default)
         try:
