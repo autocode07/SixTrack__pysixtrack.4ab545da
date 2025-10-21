@@ -8,7 +8,8 @@ class Madout:
         self.out = []
 
     def write(self, ll):
-        self.out.append(ll)
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return "".join(ll.decode() for ll in self.out)

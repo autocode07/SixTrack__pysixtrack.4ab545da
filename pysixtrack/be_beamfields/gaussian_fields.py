@@ -26,77 +26,10 @@ get_transv_field_gauss_round = np.vectorize(
 )
 
 
-def _get_transv_field_gauss_ellip(
-    sigmax, sigmay, Delta_x, Delta_y, x, y, mathlib
-):
-
-    abs = mathlib.abs
-    exp = mathlib.exp
-    wfun = mathlib.wfun
-    sqrt = mathlib.sqrt
-    pi = mathlib.pi
-    sqrt_pi = sqrt(pi)
-
-    # I always go to the first quadrant and then apply the signs a posteriori
-    # numerically more stable
-    # (see http://inspirehep.net/record/316705/files/slac-pub-5582.pdf)
-
-    abx = abs(x - Delta_x)
-    aby = abs(y - Delta_y)
-
-    if sigmax > sigmay:
-
-        S = sqrt(2.0 * (sigmax * sigmax - sigmay * sigmay))
-        factBE = 1.0 / (2.0 * epsilon_0 * sqrt_pi * S)
-
-        etaBE_re = sigmay / sigmax * abx
-        etaBE_im = sigmax / sigmay * aby
-
-        zetaBE_re = abx
-        zetaBE_im = aby
-
-        w_zetaBE_re, w_zetaBE_im = wfun(zetaBE_re / S, zetaBE_im / S)
-        w_etaBE_re, w_etaBE_im = wfun(etaBE_re / S, etaBE_im / S)
-
-        expBE = exp(
-            -abx * abx / (2 * sigmax * sigmax)
-            - aby * aby / (2 * sigmay * sigmay)
-        )
-
-        Ex = factBE * (w_zetaBE_im - w_etaBE_im * expBE)
-        Ey = factBE * (w_zetaBE_re - w_etaBE_re * expBE)
-
-    elif sigmay > sigmax:
-
-        S = sqrt(2.0 * (sigmay * sigmay - sigmax * sigmax))
-        factBE = 1.0 / (2.0 * epsilon_0 * sqrt_pi * S)
-
-        etaBE_re = sigmax / sigmay * aby
-        etaBE_im = sigmay / sigmax * abx
-
-        zetaBE_re = aby
-        zetaBE_im = abx
-
-        w_zetaBE_re, w_zetaBE_im = wfun(zetaBE_re / S, zetaBE_im / S)
-        w_etaBE_re, w_etaBE_im = wfun(etaBE_re / S, etaBE_im / S)
-
-        expBE = exp(
-            -aby * aby / (2 * sigmay * sigmay)
-            - abx * abx / (2 * sigmax * sigmax)
-        )
-
-        Ey = factBE * (w_zetaBE_im - w_etaBE_im * expBE)
-        Ex = factBE * (w_zetaBE_re - w_etaBE_re * expBE)
-    else:
-        Ex = 1.0 / 0.0
-        Ey = 1.0 / 0.0
-
-    if (x - Delta_x) < 0:
-        Ex = -Ex
-    if (y - Delta_y) < 0:
-        Ey = -Ey
-
-    return Ex, Ey
+def _get_transv_field_gauss_ellip(sigmax, sigmay, Delta_x, Delta_y, x, y,
+    mathlib):
+    """TODO: Implement this function"""
+    pass
 
 
 get_transv_field_gauss_ellip = np.vectorize(

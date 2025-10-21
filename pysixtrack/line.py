@@ -23,10 +23,8 @@ class Line(Element):
         return len(self.elements)
 
     def to_dict(self, keepextra=False):
-        out = {}
-        out["elements"] = [el.to_dict(keepextra) for el in self.elements]
-        out["element_names"] = self.element_names[:]
-        return out
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def from_dict(cls, dct, keepextra=True):
@@ -177,20 +175,8 @@ class Line(Element):
             return newline
 
     def get_elements_of_type(self, types):
-        if not hasattr(types, "__iter__"):
-            type_list = [types]
-        else:
-            type_list = types
-
-        names = []
-        elements = []
-        for ee, nn in zip(self.elements, self.element_names):
-            for tt in type_list:
-                if isinstance(ee, tt):
-                    names.append(nn)
-                    elements.append(ee)
-
-        return elements, names
+        """TODO: Implement this function"""
+        pass
 
     def find_closed_orbit(
         self, p0c, guess=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0], method="Nelder-Mead"

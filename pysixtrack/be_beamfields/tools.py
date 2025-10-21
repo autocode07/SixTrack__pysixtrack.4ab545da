@@ -280,21 +280,8 @@ def setup_beam_beam_in_line(
 # space charge related functions #
 ##################################
 def determine_sc_locations(line, n_SCkicks, length_fuzzy):
-    s_elements = np.array(line.get_s_elements())
-    length_target = s_elements[-1] / float(n_SCkicks)
-    s_targets = np.arange(0, s_elements[-1], length_target)
-    sc_locations = []
-    for s in s_targets:
-        idx_closest = (np.abs(s_elements - s)).argmin()
-        s_closest = s_elements[idx_closest]
-        if abs(s - s_closest) < length_fuzzy / 2.0:
-            sc_locations.append(s_closest)
-        else:
-            sc_locations.append(s)
-    sc_lengths = np.diff(sc_locations).tolist() + [
-        s_elements[-1] - sc_locations[-1]
-    ]
-    return sc_locations, sc_lengths
+    """TODO: Implement this function"""
+    pass
 
 
 def install_sc_placeholders(mad, seq_name, name, s, mode="Bunched"):
