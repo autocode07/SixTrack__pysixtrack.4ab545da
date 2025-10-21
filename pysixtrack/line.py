@@ -23,10 +23,17 @@ class Line(Element):
         return len(self.elements)
 
     def to_dict(self, keepextra=False):
-        out = {}
-        out["elements"] = [el.to_dict(keepextra) for el in self.elements]
-        out["element_names"] = self.element_names[:]
-        return out
+        """TODO: Implement this function"""
+        elements_dicts = []
+        for element in self.elements:
+            element_dict = element.to_dict(keepextra=keepextra)
+            element_dict["__class__"] = element.__class__.__name__
+            elements_dicts.append(element_dict)
+    
+        return {
+            "elements": elements_dicts,
+            "element_names": self.element_names
+        }
 
     @classmethod
     def from_dict(cls, dct, keepextra=True):
