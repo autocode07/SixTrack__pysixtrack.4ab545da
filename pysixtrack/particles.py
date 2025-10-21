@@ -127,24 +127,8 @@ class Particles(object):
             )
 
     def __init__delta(self, delta, ptau, psigma):
-        not_none = count_not_none(delta, ptau, psigma)
-        if not_none == 0:
-            self.delta = 0.0
-        elif not_none == 1:
-            if delta is not None:
-                self.delta = delta
-            elif ptau is not None:
-                self.ptau = ptau
-            elif psigma is not None:
-                self.psigma = psigma
-        else:
-            raise ValueError(
-                f"""
-            Particles defined with multiple energy deviations:
-            delta  = {delta},
-            ptau     = {ptau},
-            psigma = {psigma}"""
-            )
+        """TODO: Implement this function"""
+        pass
 
     def __init__zeta(self, zeta, tau, sigma):
         not_none = count_not_none(zeta, tau, sigma)
