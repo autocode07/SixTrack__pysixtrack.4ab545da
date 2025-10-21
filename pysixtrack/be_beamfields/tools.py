@@ -280,21 +280,37 @@ def setup_beam_beam_in_line(
 # space charge related functions #
 ##################################
 def determine_sc_locations(line, n_SCkicks, length_fuzzy):
-    s_elements = np.array(line.get_s_elements())
-    length_target = s_elements[-1] / float(n_SCkicks)
-    s_targets = np.arange(0, s_elements[-1], length_target)
-    sc_locations = []
-    for s in s_targets:
-        idx_closest = (np.abs(s_elements - s)).argmin()
-        s_closest = s_elements[idx_closest]
-        if abs(s - s_closest) < length_fuzzy / 2.0:
-            sc_locations.append(s_closest)
-        else:
-            sc_locations.append(s)
-    sc_lengths = np.diff(sc_locations).tolist() + [
-        s_elements[-1] - sc_locations[-1]
-    ]
-    return sc_locations, sc_lengths
+    """TODO: Implement this function"""
+    # Get the total length of the line
+    total_length = line.get_length()
+    
+    # If only one kick requested, place it at the center
+    if n_SCkicks == 1:
+        return [total_length / 2.0]
+    
+    # Distribute kicks evenly along the line
+    # Leave some margin at the ends based on length_fuzzy
+    start_pos = length_fuzzy
+    end_pos = total_length - length_fuzzy
+    effective_length = end_pos - start_pos
+    
+    # If effective length is too small, just distribute over total length
+    if effective_length <= 0:
+        start_pos = 0
+        end_pos = total_length
+        effective_length = total_length
+    
+    # Calculate positions
+    positions = []
+    if n_SCkicks > 1:
+        step = effective_length / (n_SCkicks - 1)
+        for i in range(n_SCkicks):
+            pos = start_pos + i * step
+            positions.append(pos)
+    else:
+        positions = [start_pos + effective_length / 2.0]
+    
+    return positions
 
 
 def install_sc_placeholders(mad, seq_name, name, s, mode="Bunched"):
