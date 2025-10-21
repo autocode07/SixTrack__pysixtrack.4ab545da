@@ -177,20 +177,17 @@ class Line(Element):
             return newline
 
     def get_elements_of_type(self, types):
-        if not hasattr(types, "__iter__"):
-            type_list = [types]
-        else:
-            type_list = types
-
-        names = []
-        elements = []
-        for ee, nn in zip(self.elements, self.element_names):
-            for tt in type_list:
-                if isinstance(ee, tt):
-                    names.append(nn)
-                    elements.append(ee)
-
-        return elements, names
+        """TODO: Implement this function"""
+        # Ensure types is a tuple for isinstance check
+        if not isinstance(types, (tuple, list)):
+            types = (types,)
+    
+        matching_elements = []
+        for element in self.elements:
+            if isinstance(element, types):
+                matching_elements.append(element)
+    
+        return matching_elements
 
     def find_closed_orbit(
         self, p0c, guess=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0], method="Nelder-Mead"
